@@ -1,0 +1,156 @@
+Hier ist der KidsQuiz-Code zum Kopieren. 👇
+
+```html
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KidsQuiz 🚀</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;padding:20px 15px;
+font-family:Arial,sans-serif;
+text-align:center;color:white;
+background:linear-gradient(135deg,#673de6,#159be8);
+min-height:100vh
+}
+header{font-size:38px;font-weight:900;margin:20px}
+header span{color:#ffe45c}
+main{max-width:600px;margin:25px auto}
+.card{
+background:white;color:#29264a;
+padding:25px;border-radius:25px;margin:18px 0;
+box-shadow:0 8px 20px #25205a44
+}
+h2{color:#673de6}
+.categories{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{
+border:0;border-radius:15px;padding:17px;
+font-size:17px;font-weight:bold;cursor:pointer;
+background:#ffe45c;color:#29264a
+}
+.categories button{background:#eee7ff}
+.answer{display:block;width:100%;margin:12px 0;background:#eee7ff}
+button:disabled{opacity:.6}
+.hidden{display:none}
+#question{font-size:21px;font-weight:bold;margin:20px}
+#feedback{font-weight:bold}
+</style>
+</head>
+<body>
+<header>🚀 Kids<span>Quiz</span></header>
+<p>Spielen, lernen und Punkte sammeln!</p>
+<main>
+<section class="card" id="home">
+<h2>🎉 Willkommen bei KidsQuiz!</h2>
+<p>Wähle deine Kategorie:</p>
+<div class="categories">
+<button onclick="start('football')">⚽ Fußball</button>
+<button onclick="start('gaming')">🎮 Gaming</button>
+<button onclick="start('animals')">🐶 Tiere</button>
+<button onclick="start('world')">🌍 Wissen</button>
+</div>
+</section>
+<section class="card hidden" id="game">
+<p id="progress"></p>
+<h2 id="category"></h2>
+<div id="question"></div>
+<div id="answers"></div>
+<p id="feedback"></p>
+<button id="next" class="hidden" onclick="nextQuestion()">Weiter ➜</button>
+</section>
+<section class="card hidden" id="result">
+<h2>🏆 Geschafft!</h2>
+<h1 id="score"></h1>
+<p id="message"></p>
+<button onclick="restart()">Nochmal spielen 🔄</button>
+</section>
+</main>
+<footer>KidsQuiz © 2026</footer>
+<script>
+const quizzes={
+football:[
+["Wie viele Spieler hat eine Mannschaft auf dem Feld?",["9","11","12","7"],1],
+["Wie heißt der europäische Vereinswettbewerb?",["Champions League","NBA","Wimbledon","Super Bowl"],0],
+["Welche Farbe hat eine rote Karte?",["Blau","Grün","Rot","Gelb"],2]],
+gaming:[
+["Wer hat Minecraft entwickelt?",["Nintendo","Mojang","Sony","Sega"],1],
+["Wie heißt die Währung in Roblox?",["V-Bucks","Coins","Robux","Gold"],2],
+["Wie heißt der Klempner mit roter Mütze?",["Mario","Sonic","Pikachu","Link"],0]],
+animals:[
+["Was ist das größte Landtier?",["Elefant","Löwe","Giraffe","Pferd"],0],
+["Wie heißt ein Baby-Schaf?",["Kalb","Lamm","Fohlen","Welpe"],1],
+["Welches Tier kann seine Farbe verändern?",["Hund","Panda","Chamäleon","Pferd"],2]],
+world:[
+["Was ist die Hauptstadt von Deutschland?",["Berlin","München","Hamburg","Köln"],0],
+["Wie viele Kontinente gibt es?",["5","6","7","8"],2],
+["Welcher Planet ist als roter Planet bekannt?",["Venus","Mars","Jupiter","Saturn"],1]]
+};
+const names={
+football:"⚽ Fußball",
+gaming:"🎮 Gaming",
+animals:"🐶 Tiere",
+world:"🌍 Wissen"
+};
+let questions=[],index=0,points=0,locked=false;
+const $=id=>document.getElementById(id);
+function start(cat){
+questions=quizzes[cat];
+index=0;points=0;
+$("home").classList.add("hidden");
+$("result").classList.add("hidden");
+$("game").classList.remove("hidden");
+$("category").textContent=names[cat];
+showQuestion();
+}
+function showQuestion(){
+locked=false;
+$("progress").textContent="Frage "+(index+1)+" von "+questions.length;
+$("question").textContent=questions[index][0];
+$("feedback").textContent="";
+$("next").classList.add("hidden");
+$("answers").innerHTML="";
+questions[index][1].forEach((answer,i)=>{
+let b=document.createElement("button");
+b.className="answer";
+b.textContent=answer;
+b.onclick=()=>choose(i);
+$("answers").appendChild(b);
+});
+}
+function choose(n){
+if(locked)return;
+locked=true;
+let correct=questions[index][2];
+if(n===correct){
+points++;
+$("feedback").textContent="🎉 Richtig! +1 Punkt";
+}else{
+$("feedback").textContent="🙂 Richtig wäre: "+questions[index][1][correct];
+}
+document.querySelectorAll(".answer").forEach(b=>b.disabled=true);
+$("next").classList.remove("hidden");
+}
+function nextQuestion(){
+index++;
+if(index>=questions.length){
+$("game").classList.add("hidden");
+$("result").classList.remove("hidden");
+$("score").textContent=points+" / "+questions.length+" ⭐";
+$("message").textContent=points===3?"Alles richtig! Quiz-Champion! 🏆":"Gut gemacht! Versuch es nochmal! 🚀";
+}else{
+showQuestion();
+}
+}
+function restart(){
+$("result").classList.add("hidden");
+$("home").classList.remove("hidden");
+}
+</script>
+</body>
+</html>
+
+
